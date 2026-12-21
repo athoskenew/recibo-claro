@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recibo Claro — Gerar Recibo Simples Online Grátis em PDF</title>
+  <meta name="description" content="Preencha um recibo simples de pagamento no celular ou computador, confira a prévia em A4 e salve em PDF pelo navegador, sem cadastro e sem enviar seus dados.">
+  <link rel="canonical" href="https://recibo.191-252-92-53.sslip.io/">
+  <meta property="og:title" content="Recibo Claro — Gerador de Recibo Simples em PDF">
+  <meta property="og:description" content="Gere recibos simples em português com valor por extenso automático e salve em PDF pelo navegador, 100% local.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://recibo.191-252-92-53.sslip.io/">
+  <script>(function(){try{var t=localStorage.getItem('recibo-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-ct-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Recibo Claro — Gerador de Recibo Simples",
+    "url": "https://recibo.191-252-92-53.sslip.io/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "description": "Gerador gratuito de recibo simples de pagamento em PDF no navegador, 100% local e sem cadastro."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar__inner">
+      <a href="/" class="brand" aria-label="Recibo Claro — página inicial">
+        <span class="brand__mark" aria-hidden="true">R$</span>
+        <span class="brand__name">Recibo Claro</span>
+      </a>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false" title="Alternar tema">
+        <span id="themeIcon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="intro no-print">
+      <h1>Gerar recibo simples</h1>
+      <p class="intro__sub">Preencha, confira a prévia e salve em PDF no seu dispositivo.</p>
+    </section>
+
+    <div class="workspace">
+      <form id="reciboForm" class="card form-card no-print" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="valor">Valor do recibo (R$) *</label>
+            <input id="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 250,00" required>
+          </div>
+          <div class="field">
+            <label for="numero">Nº do recibo (opcional)</label>
+            <input id="numero" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 001">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pagador">Recebi de (quem pagou) *</label>
+          <input id="pagador" type="text" autocomplete="off" placeholder="Nome completo ou empresa" required>
+          <details class="opt-details">
+            <summary>Adicionar CPF/CNPJ do pagador (opcional)</summary>
+            <input id="docPagador" type="text" autocomplete="off" placeholder="CPF ou CNPJ (opcional)" aria-label="CPF ou CNPJ do pagador">
+          </details>
+        </div>
+
+        <div class="field">
+          <label for="referente">Referente a (descrição) *</label>
+          <textarea id="referente" rows="2" placeholder="Ex.: Prestação de serviço de manutenção elétrica" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="emitente">Quem recebeu (emitente) *</label>
+          <input id="emitente" type="text" autocomplete="off" placeholder="Seu nome ou nome do prestador" required>
+          <details class="opt-details">
+            <summary>Adicionar CPF/CNPJ de quem recebeu (opcional)</summary>
+            <input id="docEmitente" type="text" autocomplete="off" placeholder="CPF ou CNPJ (opcional)" aria-label="CPF ou CNPJ de quem recebeu">
+          </details>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" type="text" autocomplete="off" placeholder="Ex.: São Paulo - SP">
+          </div>
+          <div class="field">
+            <label for="data">Data</label>
+            <input id="data" type="date">
+          </div>
+        </div>
+
+        <p class="privacy-note">
+          <strong>Privacidade e aviso:</strong> nada é salvo ou enviado para servidores — ao fechar a aba os dados somem. Este é um modelo de recibo simples, <strong>não é nota fiscal</strong> nem substitui orientação contábil ou jurídica.
+        </p>
+
+        <div class="desktop-actions">
+          <button type="button" id="printBtnDesktop" class="btn-primary" disabled>Imprimir / Salvar em PDF</button>
+          <button type="button" id="clearBtnDesktop" class="btn-secondary">Limpar</button>
+        </div>
+      </form>
+
+      <section class="preview-wrap" aria-label="Prévia do recibo">
+        <div class="preview-label no-print">Prévia do recibo (A4)</div>
+        <article id="reciboSheet" class="sheet" aria-live="polite">
+          <div class="sheet__head">
+            <div>
+              <h2 class="sheet__title">RECIBO DE PAGAMENTO</h2>
+              <p id="prevNumero" class="sheet__num" hidden></p>
+            </div>
+            <div class="sheet__amount" id="prevValor">R$ 0,00</div>
+          </div>
+
+          <p class="sheet__body" id="prevTexto">
+            Recebi(emos) de <strong>[Nome de quem pagou]</strong> a importância de <strong>R$ 0,00 (zero reais)</strong>, referente a <strong>[descrição do pagamento]</strong>, para maior clareza firmo(amos) o presente recibo.
+          </p>
+
+          <p class="sheet__local" id="prevLocalData">Local e data</p>
+
+          <div class="sheet__sign">
+            <div class="sheet__line"></div>
+            <p class="sheet__emitter" id="prevEmitente">[Nome de quem recebeu]</p>
+            <p class="sheet__doc" id="prevDocEmitente" hidden></p>
+          </div>
+
+          <p class="sheet__disclaimer">Recibo simples de pagamento — não equivale a nota fiscal.</p>
+        </article>
+      </section>
+    </div>
+
+    <section class="section no-print">
+      <h2>Guias práticos sobre recibo simples</h2>
+      <div class="guides-grid">
+        <a class="guide-card" href="/gerar-recibo-simples-online-pdf.html">
+          <strong>Gerar recibo simples online grátis em PDF</strong>
+          <span>Como preencher os campos e salvar em PDF pelo celular ou computador.</span>
+        </a>
+        <a class="guide-card" href="/modelo-recibo-prestacao-servicos-autonomo.html">
+          <strong>Modelo de recibo de prestação de serviços</strong>
+          <span>O que preencher como autônomo e a diferença entre recibo e nota fiscal.</span>
+        </a>
+        <a class="guide-card" href="/como-preencher-recibo-de-pagamento.html">
+          <strong>Como preencher um recibo de pagamento</strong>
+          <span>Entenda cada campo para evitar erros entre pagador e emitente.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-bar no-print">
+    <button type="button" id="clearBtnMobile" class="btn-secondary">Limpar</button>
+    <button type="button" id="printBtnMobile" class="btn-primary" disabled>Imprimir / Salvar em PDF</button>
+  </div>
+
+  <footer class="footer no-print">
+    <div class="container footer__inner">
+      <p>Recibo Claro — 100% local no navegador, sem cadastro.</p>
+      <nav class="footer__links" aria-label="Utilitários relacionados">
+        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento (%)</a>
+        <a href="https://energia.191-252-92-53.sslip.io/">Calculadora de Energia</a>
+        <a href="https://curriculo.191-252-92-53.sslip.io/">Criador de Currículo ATS</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
