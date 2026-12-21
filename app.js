@@ -211,5 +211,26 @@
     });
   });
 
-  render();
+  const ROTEIRO_SINAL = 'sinal (pagamento parcial) referente à compra de [descrever o bem], preço total combinado de R$ [valor total], saldo restante de R$ [saldo] previsto para [data ou condição combinada]';
+  const sinalBtn = document.getElementById('presetSinalBtn');
+
+  function aplicarRoteiroSinal() {
+    if (!els.referente) return;
+    els.referente.value = ROTEIRO_SINAL;
+    render();
+  }
+
+  if (sinalBtn) {
+    sinalBtn.addEventListener('click', function () {
+      aplicarRoteiroSinal();
+      if (els.referente) els.referente.focus();
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if ((params.get('modelo') || '').toLowerCase() === 'sinal') {
+    aplicarRoteiroSinal();
+  } else {
+    render();
+  }
 })();
