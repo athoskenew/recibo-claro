@@ -1,0 +1,21 @@
+/* Recibo Claro 2.0.0 — só o que esta ferramenta tem de próprio; o comum está em kit.css. */
+.sheet { background: #fff; color: #0F172A; border-radius: 6px; box-shadow: 0 1px 2px rgb(15 23 42 / .12), 0 14px 34px -14px rgb(15 23 42 / .3); overflow-wrap: anywhere; }
+
+.split { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+.form .rules summary { font-size: 14px; color: var(--ct-accent-ink); }
+.out { gap: 18px; }
+.sheet { padding: 34px 32px 26px; font-size: 15px; line-height: 1.7; }
+.sheet__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid #0F172A; }
+.sheet__title { font-size: 21px; color: #0F172A; } .sheet__num { font-size: 14px; color: #475569; margin-top: 4px; }
+.sheet__amount { font: 700 19px/1.2 var(--ct-font-display); background: #EAF1F8; color: #1C3A63; padding: 9px 14px; border-radius: 8px; white-space: nowrap; }
+.sheet__body { margin: 24px 0 20px; } .sheet__local { text-align: right; margin-bottom: 50px; }
+.sheet__sign { text-align: center; } .sheet__line { width: min(300px, 80%); margin: 0 auto 8px; border-top: 1.5px solid #0F172A; }
+.sheet__emitter { font-weight: 600; } .sheet__doc, .sheet__disclaimer { font-size: 13px; color: #475569; }
+.sheet__disclaimer { margin-top: 30px; padding-top: 12px; border-top: 1px solid #E2E8F0; }
+@media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } .sheet { padding: 24px 18px 20px; } }
+@media print {
+  @page { size: A4; margin: 18mm; }
+  html, body { background: #fff !important; }
+  .wrap { max-width: none; padding: 0; } .bench { border: 0; border-radius: 0; overflow: visible; } .split { display: block; } .out { background: none; padding: 0; }
+  .sheet { box-shadow: none; padding: 0; font-size: 12pt; } .sheet__amount { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

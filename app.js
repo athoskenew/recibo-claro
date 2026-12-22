@@ -1,23 +1,4 @@
 (function () {
-  const themeBtn = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
-
-  function syncThemeUI() {
-    const dark = document.documentElement.getAttribute('data-ct-theme') === 'dark';
-    if (themeBtn) themeBtn.setAttribute('aria-pressed', String(dark));
-    if (themeIcon) themeIcon.textContent = dark ? '☀' : '☾';
-  }
-
-  if (themeBtn) {
-    syncThemeUI();
-    themeBtn.addEventListener('click', function () {
-      const next = document.documentElement.getAttribute('data-ct-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-ct-theme', next);
-      try { localStorage.setItem('recibo-theme', next); } catch (e) {}
-      syncThemeUI();
-    });
-  }
-
   const form = document.getElementById('reciboForm');
   if (!form) return;
 
@@ -42,8 +23,8 @@
     docEmitente: document.getElementById('prevDocEmitente'),
   };
 
-  const printBtns = [document.getElementById('printBtnDesktop'), document.getElementById('printBtnMobile')];
-  const clearBtns = [document.getElementById('clearBtnDesktop'), document.getElementById('clearBtnMobile')];
+  const printBtns = [document.getElementById('printBtn')];
+  const clearBtns = [document.getElementById('clearBtn')];
 
   function todayISO() {
     const d = new Date();
@@ -184,6 +165,7 @@
       prev.docEmitente.hidden = true;
     }
 
+    document.getElementById('etapas').setAttribute('current', [hasVal, pagador, referente, emitente].filter(Boolean).length);
     const ready = hasVal && pagador.length > 0 && referente.length > 0 && emitente.length > 0;
     printBtns.forEach(function (b) { if (b) b.disabled = !ready; });
   }
